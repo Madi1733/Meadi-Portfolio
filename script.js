@@ -88,7 +88,8 @@ function step(t){
   raf=Math.abs(x)+Math.abs(y)+Math.abs(vx)+Math.abs(vy)>.5?requestAnimationFrame(step):0;
 }
 function swing(){if(calm){x=y=0;draw();return}last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
-card.onpointerdown=e=>{cancelAnimationFrame(raf);card.setPointerCapture(e.pointerId);grab={px:e.clientX-x,py:e.clientY-y};vx=vy=0};
+card.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+card.onpointerdown=e=>{e.preventDefault();cancelAnimationFrame(raf);card.setPointerCapture(e.pointerId);grab={px:e.clientX-x,py:e.clientY-y};vx=vy=0};
 card.onpointermove=e=>{if(!grab)return;const lim=Math.min(160,innerWidth/2-60);x=Math.max(-lim,Math.min(lim,e.clientX-grab.px));y=Math.max(-60,Math.min(180,e.clientY-grab.py));draw()};
 card.onpointerup=card.onpointercancel=card.onlostpointercapture=()=>{if(grab){grab=null;swing()}};
 draw();swing();

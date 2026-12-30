@@ -84,3 +84,17 @@ img#cvView{width:100%;height:auto;object-fit:contain;margin:0}iframe#cvView{marg
 #lb[open]{display:grid;place-items:center;animation:none}#lb::backdrop{background:transparent}
 #lb img{max-width:92vw;max-height:84vh;max-height:84dvh;object-fit:contain;animation:zoom .3s ease-out}@keyframes zoom{from{opacity:0;transform:scale(.7)}}
 #lbX{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #fff6;background:#0008;color:#fff;font-size:18px}
+
+/* ===== PERBAIKAN: tanpa highlight saat diketuk ===== */
+*{-webkit-tap-highlight-color:transparent}
+*:focus,*:active{outline:none}
+a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--sky)}  /* hanya untuk keyboard */
+input:focus,textarea:focus{border-color:var(--sky)}
+a,button,[role=button],nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(hover:none){.card:not(#idcard):hover,.card.exp:hover{border-color:var(--edge);transform:none}}
+
+/* ===== PERBAIKAN: halaman tidak bergeser saat ID Card ditarik ===== */
+html,body{overflow-x:hidden;overflow-x:clip}
+#home,#stage{overflow-x:clip}
+#stage{contain:layout}
+#idcard{touch-action:none}
